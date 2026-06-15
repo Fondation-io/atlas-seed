@@ -1,0 +1,15 @@
+# Corpus d'évaluation téléchargés à l'usage (benchmarks publics, non redistribués)
+_data/
+tools/_data/
+
+# Index et bases générés pendant les labs
+*.db
+*.sqlite
+*.sqlite3
+
+# Divers
+__pycache__/
+node_modules/
+.DS_Store
+.env
+.env.local

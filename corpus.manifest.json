@@ -1,0 +1,36 @@
+{
+  "version": "1.0",
+  "domaine": "Velta — bibliothèque Python de traitement de flux de données en temps réel (corpus d'illustration domaine-neutre)",
+  "corpus_actif": "corpus/raw",
+  "etat": "brut",
+  "sources": [
+    {
+      "type": "documentation",
+      "chemin": "corpus/raw/doc-dump-a.md",
+      "description": "Documentation mêlée en vrac : architecture, concepts, prise en main concaténés dans un seul fichier. À séparer et nommer."
+    },
+    {
+      "type": "documentation",
+      "chemin": "corpus/raw/doc-dump-b.md",
+      "description": "Documentation mêlée en vrac : référence API et guide de contribution dans un seul fichier. À séparer et nommer."
+    },
+    {
+      "type": "code",
+      "chemin": "corpus/raw/code.py",
+      "description": "Trois modules concaténés sans séparation (moteur de flux, connecteurs, utilitaires). À éclater en fichiers."
+    }
+  ],
+  "structure": {
+    "description": "État BRUT volontaire : fichiers fourre-tout, noms génériques, aucun INDEX, aucune mémoire de projet. C'est le point de départ du module 2 (Mémoire & exploration), dont le lab restructure ce corpus en une arborescence navigable avec INDEX et MEMOIRE.md.",
+    "dossiers": {
+      "corpus/raw/": "le corpus brut à restructurer (ne pas le supprimer : il sert de référence avant/après)."
+    }
+  },
+  "points_entree": [],
+  "contrat_substitution": {
+    "description": "Pour substituer ce corpus par un corpus client, créer corpus/<client>/ de même nature, puis mettre à jour corpus_actif et sources. Le pipeline ne lit que ce manifeste, aucun chemin en dur.",
+    "champs_obligatoires": ["domaine", "corpus_actif", "sources"],
+    "types_sources_reconnus": ["documentation", "code", "data", "index"],
+    "corpus_evaluation": "Pour le RAG mesuré (module 3) et le graphe (module 4), ne pas inventer le corpus : récupérer un benchmark public labellisé avec tools/atlas-ingest.py (voir README). Il génère son propre manifeste + le gold."
+  }
+}
